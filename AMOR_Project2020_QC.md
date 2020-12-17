@@ -10,7 +10,7 @@ we got out of it. My process will be on SAGA.
 ### Step 1: FastQC
 We were given the pdfs of the data but not the qc files themselves... so we have to run our own fastqc's
 Let's get them going in parallel using some lines stolen off biostars:
-    # Script File 1 (for FASTQC)
+
     #!/usr/bin/bash
     #SBATCH --account=nn9836k
     #SBATCH --ntasks=1
