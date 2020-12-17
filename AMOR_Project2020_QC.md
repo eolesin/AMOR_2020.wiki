@@ -26,6 +26,7 @@ Let's get them going in parallel using some lines stolen off biostars:
     # copies all the fastqc files to directory ./    
     find TheMoon/ -name '*fastqc.*' | xargs -I '{}' mv '{}' FASTQC/
 
+You can follow along with the progress of the file creation by looking at the slurm-job#-out file created as its running.
 
 ### Step 2: MultiQC (For visualising outputs from multiple modules)
 The sequencing centre provides individual FASTQC reports from every sample, but this is somewhat tough
