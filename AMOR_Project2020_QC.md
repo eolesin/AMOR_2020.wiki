@@ -31,6 +31,8 @@ folder in our project (/cluster/projects/nn9836k/).
     vim MultiQC.sh
 
 And we add the following to the script doc:
+
+
     #!/usr/bin/bash
     #SBATCH --account=nn9836k
     #SBATCH --ntasks=1
