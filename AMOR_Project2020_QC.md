@@ -8,7 +8,24 @@ we got out of it. My process will be on SAGA.
     ssh username@saga.sigma2.no
     cd /cluster/projects/nn9836k/ # project folder where I'm working. Yours may be different and this access needs permissions from PI.
 ### Step 1: FastQC
-We were given the pdfs of the data but not the qc files themselves....
+We were given the pdfs of the data but not the qc files themselves... so we have to run our own fastqc's
+Let's get them going in parallel using some lines stolen off biostars:   
+`#!/bin/sh`
+`#SBATCH --account=nn9836k`
+`#SBATCH --ntasks=1`
+`#SBATCH --cpus-per-task=4`
+`#SBATCH --mem-per-cpu=5GB`
+`#SBATCH --time=2:00:00`
+
+`#Load the modules`
+`module load FastQC/0.11.9-Java-11`
+`module load parallel/20190922-GCCcore-8.3.0`
+
+`find TheMoon/ -name '*.fastq.gz' | awk '{printf("fastqc \"%s\"\n", )}' | parallel -j 4 --verbose`
+`# copies all the fastqc files to directory ./    `
+`find TheMoon/ -name '*fastqc.*' | xargs -I '{}' mv '{}' FASTQC/`
+
+
 ### Step 2: MultiQC (For visualising outputs from multiple modules)
 The sequencing centre provides individual FASTQC reports from every sample, but this is somewhat tough
 to navigate individually. So we will run MultiQC to see what the results were in
