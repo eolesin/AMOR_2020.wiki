@@ -1,3 +1,5 @@
+# *** Not quite ready yet, this is just in process.
+
 ## 17.12.2020 -- Quality check on AMOR sequences
 Sequencing data has arrived from NSC (hooray!), and now it's time to get started looking at what
 we got out of it. My process will be on SAGA because we have a lot of extra CPU hours that
