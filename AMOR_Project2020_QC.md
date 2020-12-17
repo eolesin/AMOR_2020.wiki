@@ -3,6 +3,7 @@
 ## 17.12.2020 -- Quality check on AMOR sequences
 Sequencing data has arrived from NSC (hooray!), and now it's time to get started looking at what
 we got out of it. My process will be on SAGA.
+
     # login
     ssh username@saga.sigma2.no
     cd /cluster/projects/nn9836k/ # project folder where I'm working. Yours may be different and this access needs permissions from PI.
