@@ -34,6 +34,7 @@ context of all the samples. We will probably have to split up the files for mult
 
 To get the MultiQC program, the easiest way I found was installing through conda (tried Easybuild modules and
 python virtualenv but ran into permissions problems and config issues):
+
     # Make a conda environment if you don't have one
     conda create --name YourEnvName
     source YourEnvName/bin/activate # You'll have to close out the shell and open a new one for this to take effect.
