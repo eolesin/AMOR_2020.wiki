@@ -2,8 +2,10 @@
 
 ## 17.12.2020 -- Quality check on AMOR sequences
 Sequencing data has arrived from NSC (hooray!), and now it's time to get started looking at what
-we got out of it. My process will be on SAGA because we have a lot of extra CPU hours that
-I asked for because of my IDBA assembly on the 2019 Chimneys.
+we got out of it. My process will be on SAGA.
+    # login
+    ssh username@saga.sigma2.no
+    cd /cluster/projects/nn9836k/ # project folder where I'm working. Yours may be different and this access needs permissions from PI.
 
 ### Step 1: MultiQC (multiple FASTQC)
 The sequencing centre provides individual FASTQC reports from every sample, but this is somewhat tough
