@@ -7,8 +7,9 @@ we got out of it. My process will be on SAGA.
     # login
     ssh username@saga.sigma2.no
     cd /cluster/projects/nn9836k/ # project folder where I'm working. Yours may be different and this access needs permissions from PI.
-
-### Step 1: MultiQC (multiple FASTQC)
+### Step 1: FastQC
+We were given the pdfs of the data but not the qc files themselves....
+### Step 2: MultiQC (For visualising outputs from multiple modules)
 The sequencing centre provides individual FASTQC reports from every sample, but this is somewhat tough
 to navigate individually. So we will run MultiQC to see what the results were in
 context of all the samples. We will probably have to split up the files for multiple multiqc reports.
