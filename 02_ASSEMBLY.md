@@ -6,5 +6,7 @@ R2s=`ls 01_QC/*QUALITY_PASSED_R2* | python -c 'import sys; print(",".join([x.str
 ```
 ### Step 2: Co-assemble with MegaHit.
 
+```
 megahit -1 $R1s -2 $R2s --min-contig-len $MIN_CONTIG_SIZE -m 0.85 -o 02_ASSEMBLY/ -t $NUM_THREADS 
 # replace $MIN_CONTIG_SIZE and $NUM_THREADS with values you actually want.
+```
