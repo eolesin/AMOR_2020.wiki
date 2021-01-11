@@ -1,5 +1,5 @@
 ### We'd like to remove apparent human contamination from our samples.
-The low DNA samples especially suffered from human contamination, though phyloflash results give sort of unclear results about the extent to which the sequences are contaminated.
+The low DNA samples especially suffered from human contamination, though phyloflash results give sort of unclear indication about the extent to which the sequences are contaminated.
 
 We turn to JGI bioinformatician Brian Bushnell's BBTools package for a genome mask he developed.
 He has made this reference available for download here:
@@ -9,10 +9,12 @@ He also explains how he developed the mask here:
 http://seqanswers.com/forums/showthread.php?t=42552
 
 ```
-# From Brian's SEQAnswers page:
+# The process. From Brian's SEQAnswers page:
 # You first have to index the reference, like this:
 bbmap.sh ref=hg19_main_mask_ribo_animal_allplant_allfungus.fa.gz -Xmx23g
 
 #So, this is the final command line:
-bbmap.sh minid=0.95 maxindel=3 bwr=0.16 bw=12 quickmatch fast minhits=2 path=/path/to/hg19masked/ qtrim=rl trimq=10 untrim -Xmx23g in=reads.fq outu=clean.fq outm=human.fq
-
+bbmap.sh minid=0.95 maxindel=3 bwr=0.16 bw=12 quickmatch fast \
+minhits=2 path=/path/to/hg19masked/ qtrim=rl trimq=10 untrim \
+-Xmx23g in=reads.fq outu=clean.fq outm=human.fq
+```
