@@ -8,11 +8,17 @@ PATH_READS2="01_QC"
 PATH_DB="/export/dahlefs/work/Databases/Phyloflash_db/138/"
 
 # Run phyloseq on the reads
-for file in ${PATH_READS2}/*R1.fastq; do  nam=$(basename ${file} 
-| cut -f1,2,3 -d"-"); echo "analyzing..."${nam}; phyloFlash.pl -lib ${nam} \
--read1 ${PATH_READS2}/${nam}-QUALITY_PASSED_R1.fastq \
--read2 ${PATH_READS2}/${nam}-QUALITY_PASSED_R2.fastq \
--almosteverything -CPUs 10 -readlength 150 -dbhome ${PATH_DB}; done
+# I wanted to simultaneously change the names of the files from here too... 
+for file in ${PATH_READS2}/*R1.fastq
+
+       do        nam=$(basename ${file} | rev | cut -f2- -d"-" | rev | cut -f2- -d"-"); firstbit=$(basename ${file} | cut -f1 -d"-");
+
+       echo "analyzing...."${nam}
+
+       phyloFlash.pl -lib ${nam} -read1 ${PATH_READS2}/$firstbit-${nam}-QUALITY_PASSED_R1.fastq -read2 ${PATH_READS2}/$firstbit-${nam}-QUALITY_PASSED_R2.fastq -almosteverything -CPUs 10 -readlength 150 -dbhome ${PATH_DB}
+
+       done
+
 
 # Compare different samples to one another, either in a heatmap
 # or a barplot format.
