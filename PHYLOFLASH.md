@@ -13,4 +13,9 @@ for file in ${PATH_READS2}/*R1.fastq; do  nam=$(basename ${file}
 -read1 ${PATH_READS2}/${nam}-QUALITY_PASSED_R1.fastq \
 -read2 ${PATH_READS2}/${nam}-QUALITY_PASSED_R2.fastq \
 -almosteverything -CPUs 10 -readlength 150 -dbhome ${PATH_DB}; done
+
+# Compare different samples to one another, either in a heatmap
+# or a barplot format.
+phyloFlash_compare.pl --allzip --task heatmap, barplot
+
 ```
