@@ -11,16 +11,22 @@ http://seqanswers.com/forums/showthread.php?t=42552
 
 ```
 # Setting up where the executables and reference are.
-bbmap_path='/export/dahlefs/work/Emily/myApps/bbmap/'
+bbmap='/export/dahlefs/work/Emily/myApps/bbmap/'
 human_ref='/export/dahlefs/work/Emily/myApps/bbmap/hg19_main_mask_ribo_animal_allplant_allfungus.fa.gz'
+path_qc='/export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/01_QC'
 
 # The process. From Brian's SEQAnswers page:
 # You first have to index the reference, like this:
-bbmap.sh ref=hg19_main_mask_ribo_animal_allplant_allfungus.fa.gz -Xmx23g #might want to use 'screen'.
+$bbmap/bbmap.sh ref=$human_ref -Xmx23g # might want to use 'screen'.
 # It takes some time....
 
 #So, this is the final command line:
-bbmap.sh minid=0.95 maxindel=3 bwr=0.16 bw=12 quickmatch fast \
-minhits=2 path=/path/to/hg19masked/ qtrim=rl trimq=10 untrim \
--Xmx23g in=reads.fq outu=clean.fq outm=human.fq
+
+for file in /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/01_QC/*R1.fastq; \
+do fname=$(basename ${file} | rev | cut -f2- -d"-" | rev ); \
+$bbmap/bbmap.sh minid=0.95 maxindel=3 bwr=0.16 bw=12 quickmatch fast minhits=2 \
+path=. qtrim=rl trimq=10 untrim -Xmx23g in1=$path_qc/$fname-QUALITY_PASSED_R1.fastq \
+in2=$path_qc/$fname-QUALITY_PASSED_R2.fastq out1=$fname-cleanR1.fq \
+out2=$fname-cleanR2.fq outm=$fname-human.fq; done
+
 ```
