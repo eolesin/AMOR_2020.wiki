@@ -33,5 +33,6 @@ out2=$fname-cleanR2.fq outm=$fname-human.fq; done
 # to see how much was cleaned, and save this output to a file to integrate into our 
 # sample sheets later.
 
-ls -l *human.fq -ach > humanfilesizes.csv
+ls -l 02_HUMAN_Decontam/*human.fq -ach | awk '{print $5, $9}' > humanfilesizes.csv
+
 ```
