@@ -29,4 +29,7 @@ path=. qtrim=rl trimq=10 untrim -Xmx23g in1=$path_qc/$fname-QUALITY_PASSED_R1.fa
 in2=$path_qc/$fname-QUALITY_PASSED_R2.fastq out1=$fname-cleanR1.fq \
 out2=$fname-cleanR2.fq outm=$fname-human.fq; done
 
+# After the process finishes, we can look at the file sizes of the human data files
+# to see how much was cleaned, and save this output to a file to integrate into our 
+# sample sheets later.
 ```
