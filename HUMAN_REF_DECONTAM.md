@@ -32,4 +32,6 @@ out2=$fname-cleanR2.fq outm=$fname-human.fq; done
 # After the process finishes, we can look at the file sizes of the human data files
 # to see how much was cleaned, and save this output to a file to integrate into our 
 # sample sheets later.
+
+ls -l *human.fq -ach > humanfilesizes.csv
 ```
