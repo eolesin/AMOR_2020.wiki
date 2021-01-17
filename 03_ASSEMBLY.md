@@ -17,6 +17,7 @@ We are open (and easily able) to run different co-assemblies, but for now decide
 
 
 ### Step 3: Perform the co-assemblies using a bash loop with megahit:
+Start a "screen" session, activate your conda environment with megahit installed, and:
 
 ```
 while read line; do  \
