@@ -1,12 +1,27 @@
-### Step 1: Create variables for sample files (Just following Anvio docs here)
-```
-R1s=`ls 01_QC/*QUALITY_PASSED_R1* | python -c 'import sys; print(",".join([x.strip() for x in sys.stdin.readlines()]))'`
-R2s=`ls 01_QC/*QUALITY_PASSED_R2* | python -c 'import sys; print(",".join([x.strip() for x in sys.stdin.readlines()]))'`
+### Step 1: Create a program that picks out samples based on metadata values and puts them into a comma-separated list.
+Some of the information I hard-coded into the script, but put in input lines where one could alternatively ask for input. I didn't need so much flexibility for creating lists for assemblies, but maybe we will need this flexibility in future file lists.
+
+See: pickout_input2.py
+
+### Step 2: Populate a file with the datasets you want to run megahit with.
+We are open (and easily able) to run different co-assemblies, but for now decided to run one assembly per site. Some of these sites have around 22 samples, others have just 5. Definitely open to hearing other strategies, but for now we decided to do the following co-assemblies:
+- Lokis Castle
+- All Favne (NPD field) - 22 samples
+- Jan Mayen Gradient
+- Bruse gradient
+- Soria Moria
+- Ægir
+
+
+### Step 3: Perform the co-assemblies using a bash loop with megahit:
 
 ```
-### Step 2: Co-assemble with MegaHit.
+while read line; do  \
+     Dataset=$(echo $line | cut -d" " -f1); \
+     R1s=$(echo $line | cut -d" " -f2);   \      
+     R2s=$(echo $line | cut -d" " -f3);    \
+     megahit -1 $R1s -2 $R2s --min-contig-len 1000 -m 0.85 -o 03_ASSEMBLIES/$Dataset/ -t 40 ; done < METADATA/megahitSamples.txt
 
-```
-megahit -1 $R1s -2 $R2s --min-contig-len $MIN_CONTIG_SIZE -m 0.85 -o 02_ASSEMBLY/ -t $NUM_THREADS 
-# replace $MIN_CONTIG_SIZE and $NUM_THREADS with values you actually want.
+
+
 ```
