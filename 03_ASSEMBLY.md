@@ -25,6 +25,5 @@ while read line; do  \
      R2s=$(echo $line | cut -d" " -f3);    \
      megahit -1 $R1s -2 $R2s --min-contig-len 1000 -m 0.85 -o 03_ASSEMBLIES/$Dataset/ -t 40 ; done < METADATA/megahitSamples.txt
 
-
-
+# So this loop is running megahit using each line of the megahitSamples.txt file to define our inputs.
 ```
