@@ -3,7 +3,7 @@ Some of the information I hard-coded into the script, but put in input lines whe
 
 See: pickout_input2.py
 
-### Step 2: Populate a file with the datasets you want to run megahit with.
+### Step 2: Use pickout_input2.py to populate a file with the datasets you want to run megahit with.
 We are open (and easily able) to run different co-assemblies, but for now decided to run one assembly per site. Some of these sites have around 22 samples, others have just 5. Definitely open to hearing other strategies, but for now we decided to do the following co-assemblies:
 - Lokis Castle
 - All Favne (NPD field) - 22 samples
