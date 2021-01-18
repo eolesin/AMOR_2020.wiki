@@ -28,3 +28,6 @@ for file in ${PATH_READS2}/*R1.fastq;
 phyloFlash_compare.pl --allzip --task heatmap, barplot
 
 ```
+
+### Note: 
+I repeated the phyloflash analysis after human decontamination
