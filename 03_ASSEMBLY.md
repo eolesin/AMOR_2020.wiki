@@ -28,3 +28,25 @@ while read line; do  \
 
 # So this loop is running megahit using each line of the megahitSamples.txt file to define our inputs.
 ```
+
+### Step 4: Simplify deflines.
+Begin following the TARA Oceans assembly of co-assemblies method: https://merenlab.org/data/tara-oceans-mags/
+```
+# In 03_ASSEMBLIES: 
+# Create file to hold co-assembly names
+ls > set.txt
+
+# Not perfect, but this gets the job done. I should maybe stop the loop after it has covered all the subdirectories.
+# This just renames the individual final.contigs.fa files from each assembly.
+while read SET; do mv $SET/final.contigs.fa  $SET/$SET-contigs.fa; done < set.txt
+
+# Now simplifying the deflines.
+for SET in `cat set.txt`
+do
+    anvi-script-reformat-fasta $SET/$SET-contigs.fa \
+                               --simplify-names \
+                               -o $SET/$SET-contigs-FIXED.fa \
+                               --prefix $SET
+    mv $SET/$SET-contigs-FIXED.fa $SET/$SET-contigs.fa
+done
+```
