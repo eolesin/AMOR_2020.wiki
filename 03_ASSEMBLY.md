@@ -38,9 +38,11 @@ ls > set.txt
 
 # Not perfect, but this gets the job done. I should maybe stop the loop after it has covered all the subdirectories.
 # This just renames the individual final.contigs.fa files from each assembly.
+
 while read SET; do mv $SET/final.contigs.fa  $SET/$SET-contigs.fa; done < set.txt
 
 # Now simplifying the deflines.
+
 for SET in `cat set.txt`
 do
     anvi-script-reformat-fasta $SET/$SET-contigs.fa \
