@@ -29,10 +29,11 @@ phyloFlash_compare.pl --allzip --task heatmap, barplot
 
 # Can also create long table outputs of the phyloFlash data from various comparisons. 
 # Here I compared groups of samples I picked out using my pick_input3.py program
+
 while read groups; 
     do set=$(echo $groups | cut -f2 -d' '); 
     nam=$(echo $groups | cut -f1 -d'\'); 
-    phyloFlash_compare.pl --csv $set --task ntu_table --out $nam_SpecLvl --level 7; 
+    phyloFlash_compare.pl --csv $set --task ntu_table --out $nam --level 7; 
     done < for_pfcompare_groups
 ```
 
