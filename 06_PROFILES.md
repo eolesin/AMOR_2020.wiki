@@ -1,4 +1,6 @@
-### Activate the Anvio environment, then perform a nested loop as was done for the mapping step.
+### Step 1. Activate the Anvio environment
+### Step 2. Profiling of samples
+Perform a nested loop as was done for the mapping step.
 ```
 conda activate anvio_emily
 
