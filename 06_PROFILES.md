@@ -17,6 +17,6 @@ while read line;
             --skip-SNV-profiling \
             --num-threads 40 \
             -o 06_PROFILES/$samp
-        done&     
+        done;     
     done < samples_in_sets.txt
 ```
