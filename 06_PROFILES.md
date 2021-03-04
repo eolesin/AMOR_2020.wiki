@@ -2,6 +2,7 @@
 ### Step 2. Had to migrate the contig databases to 
 ```
 # cd into the 04_CONTIGS/ directory
+# migrate the databases
 anvi-migrate *.db --migrate-dbs-quickly
 ```
 ### Step 3. Profiling of samples
