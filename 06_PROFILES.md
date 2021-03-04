@@ -1,5 +1,10 @@
 ### Step 1. Activate the Anvio environment
-### Step 2. Profiling of samples
+### Step 2. Had to migrate the contig databases to 
+```
+# cd into the 04_CONTIGS/ directory
+anvi-migrate *.db --migrate-dbs-quickly
+```
+### Step 3. Profiling of samples
 Perform a nested loop as was done for the mapping step.
 Do not try to parallelize this! Anvio-profile gets confused if you try to start multiple processes for this at once.
 ```
