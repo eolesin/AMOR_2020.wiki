@@ -1,5 +1,7 @@
 ### Step 1. Activate the Anvio environment
-### Step 2. Had to migrate the contig databases to 
+### Step 2. Had to migrate the contig databases. 
+If you have started your analysis with Anvio7 you will not need to do this step. Since our analysis
+began with Anvio6-2 and we had to update to Anvio7 to continue with the pipeline, we must perform this step.
 ```
 # cd into the 04_CONTIGS/ directory
 # migrate the databases
