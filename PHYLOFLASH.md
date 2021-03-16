@@ -27,7 +27,8 @@ for file in ${PATH_READS2}/*R1.fastq;
 # or a barplot format.
 phyloFlash_compare.pl --allzip --task heatmap, barplot
 
-# Can also create long table outputs of the phyloFlash data from various comparisons. 
+# Can also create long table outputs of the phyloFlash data from various comparisons.
+files=$(ls *.NTUfull_abundance.csv| tr '\n' ',') 
 phyloFlash_compare.pl --csv ${files::-1} --task ntu_table --out PhyloFlash_To_Genus --level 6
 
 # Here I compared groups of samples I picked out using my pick_input3.py program
