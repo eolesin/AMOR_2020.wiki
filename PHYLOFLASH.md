@@ -28,6 +28,8 @@ for file in ${PATH_READS2}/*R1.fastq;
 phyloFlash_compare.pl --allzip --task heatmap, barplot
 
 # Can also create long table outputs of the phyloFlash data from various comparisons. 
+phyloFlash_compare.pl --csv ${files::-1} --task ntu_table --out PhyloFlash_To_Genus --level 6
+
 # Here I compared groups of samples I picked out using my pick_input3.py program
 
 while read groups; 
