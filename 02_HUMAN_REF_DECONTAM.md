@@ -35,8 +35,10 @@ out2=$fname-cleanR2.fq outm=$fname-human.fq; done
 
 ls -l 02_HUMAN_Decontam/*human.fq  | awk -v OFS='\t' '{print $5, $9}' > humanfilesizes.csv
 
-# We later wanted to look at reads of human vs. the rest of the sample. Set up two loops, one for human and cleaned data.
-for clean in 02_HUMAN_Decontam/*cleanR1.fq; do reads=$(grep -c "@" $clean); echo $clean $reads; done > clean_read_numbers.txt
+# We later wanted to look at reads of human vs. the rest of the sample. 
+# Set up two loops, one for human and cleaned data.
+for clean in 02_HUMAN_Decontam/*cleanR1.fq; do reads=$(grep -c "@" $clean); \
+echo $clean $reads; done > clean_read_numbers.txt
 
 
 ```
