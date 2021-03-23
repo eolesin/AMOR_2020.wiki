@@ -40,7 +40,8 @@ while read line;
     prefix="05_MAPPING/"; suffix="/PROFILE.db"; 
     declare -a newarray=();              
     for samp in "${Smparray[@]}";          
-        do newarray+=($(echo ${prefix}${samp}${suffix}));         
+        do 
+        newarray+=($(echo ${prefix}${samp}${suffix}));         
         done; 
     anvi-merge -c 04_CONTIGS/$SET-CONTIGS.db  ${newarray[@]} \
     -o MERGED_PROFILES/$SET-MERGED-PROFILE;         
