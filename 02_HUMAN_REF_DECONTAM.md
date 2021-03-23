@@ -41,4 +41,15 @@ for clean in 02_HUMAN_Decontam/*cleanR1.fq; do reads=$(grep -c "@" $clean); \
 echo $clean $reads; done > clean_read_numbers.txt
 
 
+
+# Went through the same check on the 2019 Loki samples just to make sure we didn't have high human contamination there.
+screen 
+
+bbmap='/export/dahlefs/work/Emily/myApps/bbmap/'
+path_qc='/export/dahlefs/work/Shotgun/Metagenomes_chimneys_2019/01_QC'
+human_ref='/export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/02_HUMAN_Decontam/hg19_main_mask_ribo_animal_allplant_allfungus.fa.gz'
+
+
+for file in /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/01_QC/*R1.fastq; do fname=$(basename ${file} | rev | cut -f2- -d"-" | rev ); $bbmap/bbmap.sh minid=0.95 maxindel=3 bwr=0.16 bw=12 quickmatch fast minhits=2 path=/export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/02_HUMAN_Decontam/ qtrim=rl trimq=10 untrim -Xmx23g in1=$path_qc/$fname-QUALITY_PASSED_R1.fastq in2=$path_qc/$fname-QUALITY_PASSED_R2.fastq out1=/export/dahlefs/work/Metagenomes_chimneys_2019_workfolder/HUMAN_DECONTAM/$fname-cleanR1.fq out2=/export/dahlefs/work/Metagenomes_chimneys_2019_workfolder/HUMAN_DECONTAM/$fname-cleanR2.fq outm=/export/dahlefs/work/Metagenomes_chimneys_2019_workfolder/HUMAN_DECONTAM/$fname-human.fq; done
+
 ```
