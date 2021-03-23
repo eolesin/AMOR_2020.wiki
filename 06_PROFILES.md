@@ -31,17 +31,21 @@ while read line;
 ```
 ### Step 3. Merge profiles for each co-assembly
 ```
-while read line;
-do 
-SET=$(echo $line | cut -d" " -f1);  
-samples=$(echo $line | cut -d" " -f2);               
-delimiter=","; declare -a Smparray=($(echo $samples | tr "$delimiter" " ")); 
-prefix="05_MAPPING/"; suffix="/PROFILE.db"; 
-declare -a newarray=(); for samp in "${Smparray[@]}";          
-do newarray+=($(echo ${prefix}${samp}${suffix}));         
-done; 
-echo $SET" "${newarray[@]};          
-done < samples_in_sets.txt
+while read line;           
+    do              
+    SET=$(echo $line | cut -d" " -f1);               
+    samples=$(echo $line | cut -d" " -f2);               
+    delimiter=",";               
+    declare -a Smparray=($(echo $samples | tr "$delimiter" " ")); 
+    prefix="05_MAPPING/"; suffix="/PROFILE.db"; 
+    declare -a newarray=();              
+    for samp in "${Smparray[@]}";          
+        do newarray+=($(echo ${prefix}${samp}${suffix}));         
+        done; 
+    anvi-merge -c 04_CONTIGS/$SET-CONTIGS.db  ${newarray[@]} \
+    -o MERGED_PROFILES/$SET-MERGED-PROFILE;         
+    done < samples_in_sets.txt
+
 
 
 ```
