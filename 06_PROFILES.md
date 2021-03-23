@@ -15,13 +15,13 @@ conda activate anvio_emily
 
 while read line;      
     do         
-    SET=$(echo $line | cut -d" " -f1);          
-    samples=$(echo $line | cut -d" " -f2);          
+    SET=$(echo $line | cut -d" " -f1);          # Isolate Coassembly names
+    samples=$(echo $line | cut -d" " -f2);      # Isolate Sample names
     delimiter=",";          
-    declare -a Smparray=($(echo $samples | tr "$delimiter" " "));         
+    declare -a Smparray=($(echo $samples | tr "$delimiter" " "));     # Create new delimiter in sample list    
     for samp in "${Smparray[@]}"; 
         do
-            anvi-profile -c 04_CONTIGS/$SET-CONTIGS.db \
+            anvi-profile -c 04_CONTIGS/$SET-CONTIGS.db \    # Do the profiling
             -i 05_MAPPING/$samp.bam \
             --skip-SNV-profiling \
             --num-threads 40 \
@@ -37,13 +37,13 @@ while read line;
     samples=$(echo $line | cut -d" " -f2);               
     delimiter=",";               
     declare -a Smparray=($(echo $samples | tr "$delimiter" " ")); 
-    prefix="05_MAPPING/"; suffix="/PROFILE.db"; 
-    declare -a newarray=();              
+    prefix="05_MAPPING/"; suffix="/PROFILE.db";     # Need to add file names and path to each element
+    declare -a newarray=();              # Create an empty array
     for samp in "${Smparray[@]}";          
         do 
-        newarray+=($(echo ${prefix}${samp}${suffix}));         
+        newarray+=($(echo ${prefix}${samp}${suffix}));    # Add each full filepath to the empty array
         done; 
-    anvi-merge -c 04_CONTIGS/$SET-CONTIGS.db  ${newarray[@]} \
+    anvi-merge -c 04_CONTIGS/$SET-CONTIGS.db  ${newarray[@]} \  # Call the array with the adjusted filepaths
     -o MERGED_PROFILES/$SET-MERGED-PROFILE;         
     done < samples_in_sets.txt
 
