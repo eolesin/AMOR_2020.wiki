@@ -41,7 +41,19 @@ while read groups;
 ```
 
 ### Note: 
-I repeated the phyloflash analysis after human decontamination
+I repeated the phyloflash analysis after human decontamination. For the Loki 2019 samples, I just 
+created the human decontaminated files, then used grep to count the reads in the human reads file in
+a loop as shown below. 
+Then deleted the cleaned and human files to save space on the server because the outcomes showed so
+few reads of human. Therefore we will move forward with the already existing co-assembly without any
+human cleaning step.
+
+´´´
+for k in *-human.fq; 
+    do human_tot=$(grep -c "@" "$k"); \
+    echo $k" "$human_tot >> Human_Totals.txt; 
+done
+´´´
 
 ### Fishing for a certain phylogenetic group in your phyloflash data? Say no more! 
 ```
