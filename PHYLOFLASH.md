@@ -48,12 +48,12 @@ Then deleted the cleaned and human files to save space on the server because the
 few reads of human. Therefore we will move forward with the already existing co-assembly without any
 human cleaning step.
 
-´´´
+```
 for k in *-human.fq; 
     do human_tot=$(grep -c "@" "$k"); \
     echo $k" "$human_tot >> Human_Totals.txt; 
 done
-´´´
+```
 
 ### Fishing for a certain phylogenetic group in your phyloflash data? Say no more! 
 ```
