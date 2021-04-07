@@ -4,7 +4,8 @@ It does not need to go through rarefaction / relative abundance transformation. 
 on the data for beta diversity analyses. 
 
 ```
-# Had a bit of trouble making sure the OTU table fit old qiime standards.
+# Had a bit of trouble making sure the OTU table fit old qiime standards. Replace NAs with 0s
+# make sure #OTU ID has hash. taxonomy column at the end.
 biom convert -i PhyloFlash_OTUformat1.csv -o species_otu_table.biom \
 --table-type="OTU table" --process-obs-metadata taxonomy --to-json
 
