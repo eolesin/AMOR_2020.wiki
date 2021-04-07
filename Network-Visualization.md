@@ -12,3 +12,4 @@ biom convert -i PhyloFlash_OTUformat1.csv -o species_otu_table.biom \
 qiime tools import --input-path species_otu_table.biom --type 'FeatureTable[Frequency]' \
  --input-format BIOMV100Format --output-path feature-table-2.qza
 ```
+From here I was going off of the SCNIC tutorial: https://github.com/shafferm/q2-SCNIC/blob/master/community_tutorial.md
