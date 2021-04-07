@@ -4,9 +4,9 @@ It does not need to go through rarefaction / relative abundance transformation. 
 on the data for beta diversity analyses. 
 
 
-´´´
+```
 # Had a bit of trouble making sure the OTU table fit old qiime standards.
 biom convert -i PhyloFlash_OTUformat1.csv -o species_otu_table.biom --table-type="OTU table" --process-obs-metadata taxonomy --to-json
 
 qiime tools import --input-path species_otu_table.biom --type 'FeatureTable[Frequency]' --input-format BIOMV100Format --output-path feature-table-2.qza
-´´´
+```
