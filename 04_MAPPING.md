@@ -47,3 +47,7 @@ while read line;
         done;     
     done < samples_in_sets.txt
 ```
+
+tocopy=$(find -type f -name '*.prefixed.fa')
+(base) emilyd@kjempefuru /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/03_INDIV_ASSEMBLY $ scp $tocopy ede041@saga.sigma2.no:/cluster/projects/nn9836k/Metagenomics_AMOR_2020/04_CONTIGS/
+
