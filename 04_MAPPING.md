@@ -48,12 +48,4 @@ while read line;
     done < samples_in_sets.txt
 ```
 
-Indexing seems... broken or something when I see the result on kjempefuru. I'm not sure why. Maybe 
-this is something that SAGA is better suited for, this comapping. It's going really really slowly on 
-kjempefuru. Perhaps doing the mappings as separate slurm jobs is the solution.
-```
-# copy contig data from kjempefuru to SAGA (within kjempefuru)
 
-tocopy=$(find -type f -name '*.prefixed.fa') # everything's in subdirectories. Annoying.
-scp $tocopy ede041@saga.sigma2.no:/cluster/projects/nn9836k/Metagenomics_AMOR_2020/04_CONTIGS/
-```
